@@ -15,6 +15,24 @@
   --color-warning: #fb923c;
   --color-danger: #f87171;
   --color-violet-deep: #7431dc;
+  --color-foreground: #faf8ff;
+}
+
+/* Light mode reuses the same semantic palette, so every token-based component adapts together. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-base: #f6f4fa;
+  --color-shell: #eeebf4;
+  --color-card: #ffffff;
+  --color-raised: #eee9f5;
+  --color-stroke: #d9d2e3;
+  --color-muted: #625a70;
+  --color-accent: #62349d;
+  --color-lime: #397a13;
+  --color-warning: #a64b0a;
+  --color-danger: #b42318;
+  --color-violet-deep: #6428a4;
+  --color-foreground: #211b2b;
 }
 
 @layer base {
@@ -24,15 +42,22 @@
   }
   body {
     background: var(--color-base);
-    color: #faf8ff;
+    color: var(--color-foreground);
     font-size: 14px;
     color-scheme: dark;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  :root[data-theme='light'] body {
+    color-scheme: light;
+  }
+  :where(header, aside, section, article, button, input, select, textarea, dialog) {
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
   }
   button:not(:disabled), select {
     cursor: pointer;
   }
   ::selection {
-    background: #7431dc;
+    background: var(--color-violet-deep);
     color: white;
   }
 
@@ -52,3 +77,4 @@
     }
   }
 }
+
